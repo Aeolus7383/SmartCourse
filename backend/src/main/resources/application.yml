@@ -1,0 +1,17 @@
+server:
+  address: ${SMARTCOURSE_BIND:127.0.0.1}
+  port: ${SMARTCOURSE_PORT:18080}
+spring:
+  datasource:
+    url: ${SMARTCOURSE_DB_URL:jdbc:mysql://127.0.0.1:3306/smartcourse?connectionTimeZone=%2B08:00&forceConnectionTimeZoneToSession=true}
+    username: ${SMARTCOURSE_DB_USER}
+    password: ${SMARTCOURSE_DB_PASSWORD}
+  sql:
+    init:
+      mode: never
+smartcourse:
+  jwt-secret: ${SMARTCOURSE_JWT_SECRET}
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    arg-name-based-constructor-auto-mapping: true

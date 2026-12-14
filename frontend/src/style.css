@@ -1,0 +1,254 @@
+:root {
+  font-family: "Source Sans 3", "Microsoft YaHei", sans-serif;
+  color: #183730;
+  background: #f5f7f4;
+  --el-color-primary: #176752;
+  --el-border-radius-base: 8px;
+  --el-component-size: 42px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #c1ead5;
+  color: #174d40;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.login-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  background: #164b40;
+  color: white;
+  padding: clamp(30px, 6vw, 100px);
+  display: flex;
+  flex-direction: column;
+  gap: 18vh;
+}
+
+.cover h1 {
+  font-size: clamp(36px, 4.4vw, 80px);
+  line-height: 1.24;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.cover-grid {
+  position: absolute;
+  inset: 55% -25% -25% 18%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 47px, #80ba9e55 48px 49px),
+    repeating-linear-gradient(90deg, transparent 0 87px, #80ba9e55 88px 89px);
+  transform: skewY(-20deg);
+}
+
+.login-form {
+  display: grid;
+  place-items: center;
+  background: #fbfcf9;
+  padding: 36px;
+}
+
+.login-form form {
+  max-width: 360px;
+  width: 100%;
+}
+
+.login-form h2 {
+  font-size: 30px;
+  margin: 0 0 32px;
+}
+
+.login-form label {
+  display: block;
+  margin: 20px 0 8px;
+}
+
+.login-form button[type="submit"] {
+  width: 100%;
+  margin-top: 26px;
+}
+
+.error {
+  color: #aa382d;
+}
+
+.top {
+  background: #fff;
+  border-bottom: 1px solid #d9e2dc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px max(5vw, 20px);
+}
+
+.workspace {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.heading,
+.card-head,
+.card footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.heading h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 6px 0 20px;
+}
+
+.crumb,
+.meta,
+.count,
+small {
+  color: #526a61;
+}
+
+.heading .el-select,
+.filters .el-select {
+  width: 175px;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 17px;
+  background: white;
+  border: 1px solid #d8e2da;
+  border-radius: 14px;
+}
+
+.filters .el-input {
+  flex: 1;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 18px;
+}
+
+.card,
+.state {
+  padding: 24px;
+  background: white;
+  border: 1px solid #d8e2da;
+  border-radius: 14px;
+}
+
+.code {
+  font-family: "IBM Plex Mono", monospace;
+  color: #3e6859;
+}
+
+.tag {
+  background: #edf5ec;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.card h2 {
+  font-size: 24px;
+  margin: 22px 0 4px;
+}
+
+.meta {
+  margin: 0 0 18px;
+}
+
+.meeting {
+  line-height: 1.7;
+}
+
+.meeting small {
+  display: block;
+}
+
+.card footer {
+  border-top: 1px solid #e6ebe6;
+  margin-top: 20px;
+  padding-top: 16px;
+  font-size: 14px;
+}
+
+.card progress {
+  width: 100%;
+  height: 6px;
+  accent-color: #20815e;
+}
+
+.state,
+.el-pagination {
+  margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+  .login-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .cover {
+    padding: 28px;
+    gap: 36px;
+  }
+  .cover h1 {
+    font-size: 34px;
+  }
+  .login-form {
+    align-items: start;
+  }
+  .workspace {
+    padding: 0 16px;
+    margin-top: 24px;
+  }
+  .filters {
+    flex-wrap: wrap;
+  }
+  .filters .el-input {
+    flex-basis: 100%;
+  }
+  .filters .el-select {
+    flex: 1;
+  }
+  .heading .el-select {
+    width: 136px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+}

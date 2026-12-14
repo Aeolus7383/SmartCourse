@@ -1,0 +1,59 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SmartCourse：首次准备前端依赖",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": [
+        "--prefix",
+        "frontend",
+        "ci",
+        "--cache",
+        ".local/npm"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "SmartCourse：启动数据库和后端",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "RemoteSigned",
+        "-File",
+        "${workspaceFolder}\\scripts\\Start-Backend.ps1",
+        "-LocalDemo",
+        "-Instance",
+        "full",
+        "-DatabasePort",
+        "13308"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "SmartCourse：启动前端页面",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": [
+        "--prefix",
+        "frontend",
+        "run",
+        "dev"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
